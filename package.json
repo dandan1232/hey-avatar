@@ -1,0 +1,38 @@
+{
+  "name": "hey-avatar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "dev": "npm run db:local -- --persist-to .wrangler/real-local && vite build && wrangler dev --ip 127.0.0.1 --port 8787 --persist-to .wrangler/real-local",
+    "demo": "npm run db:local && vite build && wrangler dev --ip 127.0.0.1 --port 8787 --var DEMO_MODE:true",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src tests vite.config.ts playwright.config.ts"
+  },
+  "dependencies": {
+    "@anam-ai/js-sdk": "4.31.0",
+    "lucide-react": "^0.560.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "wrangler": "^4.60.0"
+  }
+}

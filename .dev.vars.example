@@ -1,0 +1,4 @@
+# 仅供本机联调真实 Anam 服务。复制到 .dev.vars 后填写，勿提交任何真实凭证。
+ADMIN_PASSWORD=""
+SESSION_SECRET=""
+ANAM_API_KEY=""

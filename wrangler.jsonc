@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hey-avatar",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-01-10",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "hey-avatar",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "durable_objects": {
+    "bindings": [{ "name": "SESSION_COORDINATOR", "class_name": "SessionCoordinator" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SessionCoordinator"] }],
+  "vars": { "BUDGET_SECONDS": "1500", "PERIOD_START_DAY": "1" }
+}
